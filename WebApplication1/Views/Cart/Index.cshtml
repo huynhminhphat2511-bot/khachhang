@@ -1,0 +1,43 @@
+﻿@model List<WebApplication1.Models.CartItem>
+
+<h2>Giỏ hàng</h2>
+
+<table class="table table-bordered mt-3">
+    <tr class="fw-bold">
+        <td>Ảnh</td>
+        <td>Sản phẩm</td>
+        <td>Đơn giá</td>
+        <td>Số lượng</td>
+        <td>Thành tiền</td>
+        <td></td>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td><img src="@item.Product.Image" width="70" /></td>
+            <td>@item.Product.Name</td>
+            <td>@item.Product.Price.ToString("N0")</td>
+
+            <td>
+                <form action="/Cart/UpdateQuantity" method="post">
+                    <input type="hidden" name="id" value="@item.Product.ProductId" />
+                    <input type="number" name="quantity" value="@item.Quantity" min="1" class="form-control w-50" />
+                    <button class="btn btn-sm btn-primary mt-1">Cập nhật</button>
+                </form>
+            </td>
+
+            <td>@item.TotalPrice.ToString("N0")</td>
+
+            <td>
+                <a href="/Cart/Remove/@item.Product.ProductId" class="btn btn-danger btn-sm">Xóa</a>
+            </td>
+        </tr>
+    }
+</table>
+
+<h3 class="text-end me-5">
+    Tổng tiền: <b class="text-danger">@ViewBag.Total.ToString("N0") VNĐ</b>
+</h3>
+
+<a href="/Order/Checkout" class="btn btn-success float-end">Thanh toán</a>

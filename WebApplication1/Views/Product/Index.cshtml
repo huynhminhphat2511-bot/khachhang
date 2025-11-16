@@ -1,0 +1,34 @@
+﻿@model IEnumerable<WebApplication1.Models.Products>
+
+<h2 class="mb-4">Danh sách sản phẩm</h2>
+
+<!-- FILTER -->
+<form method="get" class="mb-3">
+    <select name="category" class="form-control w-25">
+        <option value="">-- Lọc theo loại --</option>
+        <option>Anime</option>
+        <option>Game</option>
+        <option>Marvel</option>
+        <option>Figure</option>
+    </select>
+    <button class="btn btn-primary mt-2">Lọc</button>
+</form>
+
+<div class="row">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-3 mb-4">
+            <div class="card product-item p-2">
+                <img src="@item.Image" class="card-img-top" />
+
+                <div class="card-body">
+                    <h5>@item.Name</h5>
+                    <p class="text-danger fw-bold">@item.Price.ToString("N0") VNĐ</p>
+
+                    <a href="/Product/Details/@item.ProductId" class="btn btn-sm btn-primary">Xem chi tiết</a>
+                    <a href="/Cart/AddToCart/@item.ProductId" class="btn btn-sm btn-success">Thêm vào giỏ</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

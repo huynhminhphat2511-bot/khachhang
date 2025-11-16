@@ -1,0 +1,112 @@
+﻿@{
+    Layout = null;
+    var cart = Session["Cart"] as List<WebApplication1.Models.CartItem>;
+    int cartCount = cart != null ? cart.Sum(x => x.Quantity) : 0;
+
+    var username = Session["Username"] as string;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Shop Mô Hình</title>
+
+    <link rel="stylesheet" href="~/Content/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/Content/site.css" />
+
+    <style>
+        .navbar-nav .nav-link:hover {
+            color: #ff6600 !important;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        .product-item:hover {
+            transform: scale(1.03);
+            transition: 0.2s;
+            box-shadow: 0 0 10px #ccc;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <a class="navbar-brand" href="/Home/Index">
+            <img src="~/Content/logo.png" width="50" /> Shop Mô Hình
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarContent">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+
+            <!-- MENU -->
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link" href="/Product">Sản phẩm</a></li>
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#">Anime</a>
+                    <div class="dropdown-menu">
+                        <a class="dropdown-item" href="/Product?category=Anime">Tất cả</a>
+                        <a class="dropdown-item" href="/Product?category=Naruto">Naruto</a>
+                        <a class="dropdown-item" href="/Product?category=OnePiece">One Piece</a>
+                    </div>
+                </li>
+
+                <li class="nav-item"><a class="nav-link" href="/Product?category=Game">Game</a></li>
+                <li class="nav-item"><a class="nav-link" href="/Product?category=Marvel">Marvel / DC</a></li>
+                <li class="nav-item"><a class="nav-link" href="/Home/About">Giới thiệu</a></li>
+                <li class="nav-item"><a class="nav-link" href="/Home/Contact">Liên hệ</a></li>
+            </ul>
+
+            <!-- SEARCH -->
+            <form class="d-flex" action="/Product/Search">
+                <input class="form-control" type="search" placeholder="Tìm kiếm..." name="keyword" />
+            </form>
+
+            <!-- USER -->
+            <ul class="navbar-nav ms-3">
+                @if (username == null)
+                {
+                    <li class="nav-item"><a class="nav-link" href="/Account/Login">Đăng nhập</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/Account/Register">Đăng ký</a></li>
+                }
+                else
+                {
+                    <li class="nav-item">
+                        <span class="nav-link text-warning">Xin chào, @username</span>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="/Account/Logout">Đăng xuất</a></li>
+                }
+
+                <!-- CART -->
+                <li class="nav-item ms-3">
+                    <a class="nav-link" href="/Cart/Index">
+                        Giỏ hàng <span class="badge bg-warning">@cartCount</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- BODY -->
+    <div class="container mt-4">
+        @RenderBody()
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-dark text-white text-center mt-5 p-3">
+        © 2025 Shop Mô Hình | Facebook | Instagram | Zalo
+    </footer>
+
+    <script src="~/Scripts/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

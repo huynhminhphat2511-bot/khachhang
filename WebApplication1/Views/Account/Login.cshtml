@@ -1,0 +1,12 @@
+﻿<h2>Đăng nhập</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.Label("Username")
+    <input type="text" name="username" required />
+
+    @Html.Label("Password")
+    <input type="password" name="password" required />
+
+    <button type="submit">Đăng nhập</button>
+}
